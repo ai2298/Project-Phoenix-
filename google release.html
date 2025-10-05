@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Phoenix | Heat-Free Martian Recycling</title>
+    <!-- Font Awesome for icons (External CSS) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --deep-black: #0a0a12;
+            --midnight-blue: #121225;
+            --burnt-orange: #c44d34;
+            --glowing-cyan: #00e5ff;
+            --electric-blue: #0077ff;
+            --silver: #e0e0e0;
+            --dark-gray: #1a1a2e;
+            --light-gray: #2a2a3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Using a common font that is likely available */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Keep scroll-behavior for native CSS section jumping */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--deep-black);
+            color: var(--silver);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(to right, var(--silver), var(--glowing-cyan));
+            /* CSS property to apply gradient to text */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: var(--glowing-cyan);
+            border-left: 3px solid var(--burnt-orange);
+            padding-left: 1rem;
+            margin: 3rem 0 1.5rem;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: var(--electric-blue);
+            margin-top: 2rem;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--midnight-blue);
+        }
+        
+        /* Navigation (Fixed position remains) */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--glowing-cyan);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: var(--glowing-cyan);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--glowing-cyan);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, var(--midnight-blue), var(--deep-black));
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 229, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(196, 77, 52, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 40% 80%, rgba(0, 119, 255, 0.1) 0%, transparent 20%);
+            animation: pulse 15s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--silver);
+            line-height: 1.8;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--electric-blue), var(--glowing-cyan));
+            color: var(--deep-black);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+            font-size: 1.1rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
+        }
+        
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            border: none;
+            padding: 0;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: rgba(224, 224, 224, 0.8);
+        }
+        
+        /* Challenge Section */
+        .challenge-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .challenge-content {
+            flex: 1;
+        }
+        
+        .challenge-visual {
+            flex: 1;
+            height: 400px;
+            background: var(--dark-gray);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .waste-pile {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(to top, var(--burnt-orange), transparent);
+            animation: wasteGrow 8s infinite alternate;
+        }
+        
+        @keyframes wasteGrow {
+            0% { height: 20%; }
+            100% { height: 80%; }
+        }
+        
+        .waste-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .waste-item {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--electric-blue);
+            border-radius: 5px;
+            animation: wasteFall 5s infinite linear;
+        }
+        
+        .waste-item:nth-child(2) {
+            left: 20%;
+            animation-delay: 1s;
+            background: var(--glowing-cyan);
+        }
+        
+        .waste-item:nth-child(3) {
+            left: 40%;
+            animation-delay: 2s;
+            background: var(--burnt-orange);
+        }
+        
+        .waste-item:nth-child(4) {
+            left: 60%;
+            animation-delay: 3s;
+            background: var(--electric-blue);
+        }
+        
+        .waste-item:nth-child(5) {
+            left: 80%;
+            animation-delay: 4s;
+            background: var(--glowing-cyan);
+        }
+        
+        @keyframes wasteFall {
+            0% {
+                top: -50px;
+                opacity: 0;
+                transform: rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+                transform: rotate(180deg);
+            }
+        }
+        
+        /* Solution Section */
+        .solution-highlight {
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--glowing-cyan);
+        }
+        
+        .solution-visual {
+            height: 300px;
+            background: var(--dark-gray);
+            border-radius: 10px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+        }
+        
+        .press-animation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+        }
+        
+        .press-base {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 20px;
+            background: var(--silver);
+            border-radius: 5px;
+        }
+        
+        .waste-material {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 60px;
+            background: var(--burnt-orange);
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .press-plate {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 15px;
+            background: var(--silver);
+            border-radius: 5px;
+            animation: pressAction 4s infinite;
+        }
+        
+        .finished-block {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: var(--electric-blue);
+            border-radius: 5px;
+            opacity: 0;
+            animation: blockAppear 4s infinite;
+        }
+        
+        @keyframes pressAction {
+            0%, 25% {
+                top: 0;
+            }
+            50%, 75% {
+                top: 140px;
+            }
+            100% {
+                top: 0;
+            }
+        }
+        
+        @keyframes blockAppear {
+            0%, 50% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5);
+            }
+            75%, 100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+        
+        /* Process Section */
+        .process-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 3rem 0;
+        }
+        
+        .process-line {
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(to right, var(--burnt-orange), var(--electric-blue), var(--glowing-cyan));
+            margin: 2rem 0;
+            position: relative;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .process-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: lineShine 3s infinite;
+        }
+        
+        @keyframes lineShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .process-stage {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+            margin: 2rem 0;
+        }
+        
+        /* Ensure stage is visible by default (removed JS-triggered animation properties) */
+        .stage {
+            text-align: center;
+            width: 30%;
+        }
+        
+        /* .stage.visible class removed as it was JS-dependent */
+        
+        .stage-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-gray);
+            box-shadow: 0 0 0 4px var(--electric-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stage-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(var(--electric-blue), var(--glowing-cyan), var(--electric-blue));
+            animation: rotate 3s linear infinite;
+            border-radius: 50%;
+        }
+        
+        .stage-icon::after {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            background: var(--dark-gray);
+            border-radius: 50%;
+        }
+        
+        .stage-icon i {
+            font-size: 3rem;
+            color: var(--glowing-cyan);
+            z-index: 1;
+            position: relative;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Products Section */
+        .product-showcase {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        /* Ensure product is visible by default (removed JS-triggered animation properties) */
+        .product {
+            width: 48%;
+            background: var(--dark-gray);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s; /* Kept for :hover */
+        }
+        
+        /* .product.visible class removed as it was JS-dependent */
+        
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--midnight-blue), var(--deep-black));
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(0, 229, 255, 0.1) 50%, transparent 60%);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .product h3 {
+            color: var(--glowing-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        /* Sustainability Section */
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .sustainability-item {
+            background: var(--dark-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 229, 255, 0.1);
+        }
+        
+        .sustainability-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .sustainability-icon {
+            font-size: 3rem;
+            color: var(--glowing-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .circular-economy {
+            height: 300px;
+            background: var(--dark-gray);
+            border-radius: 10px;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+        }
+        
+        .circular-path {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 2px dashed rgba(0, 229, 255, 0.5);
+            border-radius: 50%;
+        }
+        
+        .circular-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Start centered */
+            width: 50px;
+            height: 50px;
+            background: var(--glowing-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--deep-black);
+            animation: circularMove 8s linear infinite;
+        }
+        
+        .circular-item:nth-child(2) {
+            animation-delay: -2s;
+            background: var(--electric-blue);
+        }
+        
+        .circular-item:nth-child(3) {
+            animation-delay: -4s;
+            background: var(--burnt-orange);
+        }
+        
+        .circular-item:nth-child(4) {
+            animation-delay: -6s;
+            background: var(--silver);
+            color: var(--deep-black);
+        }
+        
+        /* NOTE: Keyframes adjusted to use transform: translate on a circular path */
+        @keyframes circularMove {
+            0% { transform: translate(-50%, -50%) rotate(0deg) translateX(100px) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+        
+        /* Footer (Minimalist, only for copyright) */
+        footer {
+            background-color: var(--deep-black);
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .challenge-container {
+                flex-direction: column;
+            }
+            
+            .sustainability-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .process-stage {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stage {
+                width: 100%;
+                margin-bottom: 3rem;
+            }
+            
+            .product {
+                width: 100%;
+            }
+            
+            .nav-links {
+                /* Links hidden on mobile since there is no JS menu toggle */
+                display: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-recycle"></i></span> Project Phoenix
+            </div>
+            <!-- Links for larger screens -->
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#challenge">The Challenge</a></li>
+                <li><a href="#solution">The Solution</a></li>
+                <li><a href="#process">The Process</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#sustainability">Sustainability</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Pure CSS background animation -->
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Building Mars, Without Burning a Thing.</h1>
+                <p class="hero-subtitle">Project Phoenix transforms mission waste into permanent habitat structures through heat-free, cold-press fabrication. Closing the loop on waste, opening a new era of Martian habitation.</p>
+                <a href="#process" class="cta-button">Explore the Circular Economy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Challenge Section -->
+    <section id="challenge">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Martian Waste Dilemma</h2>
+                <p>Every human mission generates waste that cannot be returned to Earth. Current solutions are inefficient and unsustainable for long-term settlement.</p>
+            </div>
+            
+            <div class="challenge-container">
+                <div class="challenge-content">
+                    <p>Every human mission to Mars generates inorganic waste: packaging, discarded equipment, structural foam, and worn fabrics. The current paradigm of disposal or inefficient, energy-intensive heat-based recycling is not viable for long-term settlement.</p>
+                    <p>True self-sufficiency at Jezero Crater and beyond demands a radical new approach to In Situ Resource Utilization (ISRU). We must turn our waste stream into a resource stream.</p>
+                </div>
+                
+                <div class="challenge-visual">
+                    <!-- Pure CSS waste falling animation -->
+                    <div class="waste-pile"></div>
+                    <div class="waste-items">
+                        <div class="waste-item"></div>
+                        <div class="waste-item"></div>
+                        <div class="waste-item"></div>
+                        <div class="waste-item"></div>
+                        <div class="waste-item"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Solution Section -->
+    <section id="solution">
+        <div class="container">
+            <div class="section-header">
+                <h2>Project Phoenix: Heat-Free Fabrication</h2>
+                <p>Our innovative cold-press technology transforms waste into construction materials with maximum efficiency and zero emissions.</p>
+            </div>
+            
+            <div class="solution-highlight">
+                <p>Project Phoenix is the foundational technology for sustainable off-world construction. Its core innovation is the <strong>Cold-Press Compaction</strong> process. By applying extreme pressure instead of heat, we achieve maximum energy efficiency and absolute safety.</p>
+            </div>
+            
+            <p>This system consumes minimal power, produces zero toxic emissions, and transforms waste into high-strength construction materials, paving the way for autonomous, scalable settlement growth.</p>
+            
+            <div class="solution-visual">
+                <!-- Pure CSS press animation -->
+                <div class="press-animation">
+                    <div class="press-base"></div>
+                    <div class="waste-material"></div>
+                    <div class="press-plate"></div>
+                    <div class="finished-block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Process Section -->
+    <section id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>System Breakdown: The Process</h2>
+                <p>Project Phoenix operates through three integrated stages that transform waste into valuable construction materials.</p>
+            </div>
+            
+            <div class="process-container">
+                <div class="process-stage">
+                    <!-- Elements are now visible immediately (no JS-triggered fade-in) -->
+                    <div class="stage">
+                        <div class="stage-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Stage 1: Resource Aggregation</h3>
+                        <p>The process begins with the automated shredding and pulverizing of multi-stream inorganic waste. Metals, plastics, composites, and foams are reduced to a finely graded, homogenous powder, creating the raw feedstock for fabrication.</p>
+                    </div>
+                    
+                    <div class="stage">
+                        <div class="stage-icon">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <h3>Stage 2: Fusion Compaction</h3>
+                        <p>This is the heart of Project Phoenix. The waste powder is subjected to extreme pressure within a <strong>Heat-Free Cold Press</strong>. This process fuses the material at a molecular level, forming solid, dense construction elements.</p>
+                    </div>
+                    
+                    <div class="stage">
+                        <div class="stage-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Stage 3: Autonomous Deployment</h3>
+                        <p>Twin robotic assembly lines autonomously manage the final output. One line produces interlocking, structural Habitat Blocks for walls and radiation shielding. A parallel line lays down uniform Floor Tiles for rapid interior outfitting.</p>
+                    </div>
+                </div>
+                <div class="process-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fabricated Assets: From Waste Stream to Structure</h2>
+                <p>Project Phoenix produces two primary construction elements designed specifically for Martian habitat construction.</p>
+            </div>
+            
+            <div class="product-showcase">
+                <!-- Elements are now visible immediately (no JS-triggered fade-in) -->
+                <div class="product">
+                    <div class="product-image">
+                        <div style="width: 100px; height: 100px; background: var(--electric-blue); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: var(--deep-black); font-weight: bold; font-size: 0.9rem; text-align: center;">HABITAT<br>BLOCK</div>
+                    </div>
+                    <h3>Habitat Block</h3>
+                    <p><strong>Application:</strong> Primary structural component for walls, arches, and external shielding.</p>
+                    <p><strong>Properties:</strong> High-density, excellent compressive strength, superior radiation attenuation.</p>
+                    <p><strong>Use Case:</strong> In the Jezero Crater base residency renovations, Habitat Blocks are used to construct new laboratory wings and crew quarters, expanding living space without a single shipment of building materials from Earth.</p>
+                </div>
+                
+                <div class="product">
+                    <div class="product-image">
+                        <div style="width: 150px; height: 50px; background: var(--glowing-cyan); border-radius: 3px; display: flex; align-items: center; justify-content: center; color: var(--deep-black); font-weight: bold;">FLOOR TILE</div>
+                    </div>
+                    <h3>Floor Tile</h3>
+                    <p><strong>Application:</strong> Modular, durable surfacing for all interior spaces.</p>
+                    <p><strong>Properties:</strong> High abrasion resistance, easy to clean and maintain, non-porous.</p>
+                    <p><strong>Use Case:</strong> These tiles are deployed by autonomous robots to outfit the new habitats, creating clean, standardized floors for workspaces and living areas, directly sourced from the mission's waste stream.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section id="sustainability">
+        <div class="container">
+            <div class="section-header">
+                <h2>A New Standard for Planetary Stewardship</h2>
+                <p>Project Phoenix is built on the principle of responsible expansion and sustainable resource management.</p>
+            </div>
+            
+            <div class="sustainability-grid">
+                <div class="sustainability-item">
+                    <div class="sustainability-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3>Zero Toxic Emissions</h3>
+                    <p>Our process eliminates the risk of harmful byproducts, ensuring a safe environment for astronauts.</p>
+                </div>
+                
+                <div class="sustainability-item">
+                    <div class="sustainability-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>100% Resource Recovery</h3>
+                    <p>We achieve complete utilization of designated waste streams with no material loss.</p>
+                </div>
+                
+                <div class="sustainability-item">
+                    <div class="sustainability-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Energy Efficient</h3>
+                    <p>Cold-press technology uses minimal power compared to traditional heat-based methods.</p>
+                </div>
+            </div>
+            
+            <p>Project Phoenix guarantees a process with <strong>zero toxic emissions</strong>, <strong>no risk of microplastic release</strong>, and <strong>absolutely no incineration</strong>. It achieves <strong>100% resource recovery</strong> from designated waste streams, establishing a true closed-loop circular economy. This is not just recycling; it is the foundation for a permanent, sustainable human presence on Mars and beyond.</p>
+            
+            <div class="circular-economy">
+                <!-- Pure CSS circular animation -->
+                <div class="circular-path"></div>
+                <div class="circular-item">W</div>
+                <div class="circular-item">P</div>
+                <div class="circular-item">B</div>
+                <div class="circular-item">H</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimalist Footer -->
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2023 Project Phoenix. All rights reserved. A vision for sustainable interplanetary habitation.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
